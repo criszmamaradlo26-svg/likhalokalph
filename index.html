@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8f3ed">
+  <meta name="description" content="Discover Filipino-made products, support local businesses, and give back with every purchase at LIKHALOKAL.">
+  <title>LIKHALOKAL | Local Finds, Meaningful Giving</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <a href="#home" class="logo" aria-label="LIKHALOKAL home">LIKHALOKAL<span>.</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About Us</a>
+      <a href="#shop">Kanto Luxe</a>
+      <a href="#digital">Game Credits</a>
+      <a href="#premium">Premium</a>
+      <a href="#charity">Our Charity</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" onclick="showCart()" aria-label="Open shopping cart">🛍 Cart <span id="cart-count">0</span></button>
+      <button type="button" onclick="showLogin()">Login</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">THE BEAUTY OF BUYING LOCAL</p>
+        <h1>Little finds.<br>Greater purpose.</h1>
+        <p>Discover beautiful Filipino-made products. Support local businesses and give back with every purchase.</p>
+        <a href="#shop" class="main-btn">Explore Collection <span aria-hidden="true">→</span></a>
+        <p class="hero-note">5% of every completed eligible sale goes to charity.</p>
+      </div>
+      <div class="hero-image">
+        <img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1200&q=85" alt="Colorful artisan-inspired marketplace" fetchpriority="high">
+      </div>
+    </section>
+
+    <section class="intro" id="about">
+      <p class="eyebrow">OUR STORY</p>
+      <h2>Made by Filipinos, for everyone.</h2>
+      <p>LIKHALOKAL is a marketplace that celebrates Filipino creativity, local entrepreneurs, and meaningful giving. Every purchase helps support a community.</p>
+    </section>
+
+    <section class="shop-section" id="shop">
+      <div class="section-heading">
+        <p class="eyebrow">CURATED WITH LOVE</p>
+        <h2>Discover Local Finds</h2>
+        <p class="section-description">Thoughtful pieces from independent makers and local businesses.</p>
+      </div>
+      <div class="filters" aria-label="Filter products">
+        <button type="button" class="active" aria-pressed="true" onclick="filterProducts('All', this)">All</button>
+        <button type="button" aria-pressed="false" onclick="filterProducts('Bags', this)">Bags</button>
+        <button type="button" aria-pressed="false" onclick="filterProducts('Accessories', this)">Accessories</button>
+        <button type="button" aria-pressed="false" onclick="filterProducts('Food', this)">Food</button>
+        <button type="button" aria-pressed="false" onclick="filterProducts('Self-care', this)">Self-care</button>
+      </div>
+      <div class="products" id="products" aria-live="polite"></div>
+    </section>
+
+    <section class="digital-section" id="digital">
+      <p class="eyebrow">DIGITAL COLLECTION</p>
+      <h2>Game Credits</h2>
+      <p class="section-description">Digital top-ups for your next gaming session.</p>
+      <div id="game-products" class="digital-grid"></div>
+    </section>
+
+    <section class="digital-section premium-section" id="premium">
+      <p class="eyebrow">YOUR FAVORITES</p>
+      <h2>Premium Subscriptions</h2>
+      <p class="section-description">Convenient digital subscriptions for everyday entertainment.</p>
+      <div id="premium-products" class="digital-grid"></div>
+    </section>
+
+    <section class="charity" id="charity">
+      <p class="eyebrow">SHOP WITH PURPOSE</p>
+      <h2>Every purchase gives back.</h2>
+      <h3 class="charity-percent">5%</h3>
+      <p>A proposed 5% contribution from completed eligible sales will support Filipino communities and charitable initiatives.</p>
+      <p class="charity-total" id="charity-total">Your projected charity contribution: ₱0.00</p>
+    </section>
+
+    <section class="account-section" id="account">
+      <p class="eyebrow">YOUR ACCOUNT</p>
+      <h2>Your LIKHALOKAL Account</h2>
+      <p>Log in to manage your orders and shopping account.</p>
+      <button type="button" class="main-btn" onclick="showLogin()">Login / Register</button>
+    </section>
+  </main>
+
+  <footer>
+    <a href="#home" class="footer-logo">LIKHALOKAL.</a>
+    <p>Local finds. Meaningful giving.</p>
+    <p class="footer-note">© 2026 LIKHALOKAL. All rights reserved.</p>
+  </footer>
+
+  <div class="modal" id="login-modal" role="dialog" aria-modal="true" aria-labelledby="login-title" onclick="if(event.target === this) closeModals()">
+    <div class="modal-content">
+      <button type="button" class="close" onclick="closeModals()" aria-label="Close dialog">×</button>
+      <p class="eyebrow">YOUR ACCOUNT</p>
+      <h2 id="login-title">Welcome Back!</h2>
+      <p>Login or create your account.</p>
+      <label for="email">Email address</label>
+      <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+      <label for="password">Password</label>
+      <input id="password" type="password" placeholder="Enter your password" autocomplete="current-password">
+      <button type="button" onclick="register()" class="main-btn modal-button">Register</button>
+      <button type="button" onclick="login()" class="secondary-btn">Login</button>
+      <p id="login-message" class="form-message" aria-live="polite"></p>
+      <p class="demo-note">Demo only: account details are not sent or stored.</p>
+    </div>
+  </div>
+
+  <div class="modal" id="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title" onclick="if(event.target === this) closeModals()">
+    <div class="modal-content">
+      <button type="button" class="close" onclick="closeModals()" aria-label="Close dialog">×</button>
+      <p class="eyebrow">YOUR PICKS</p>
+      <h2 id="cart-title">Your Shopping Bag</h2>
+      <div id="cart-items" class="cart-items"></div>
+      <div class="totals">
+        <p>Subtotal: <span id="subtotal">₱0.00</span></p>
+        <p>Charity (5%): <span id="charity">₱0.00</span></p>
+        <h3>Total: <span id="total">₱0.00</span></h3>
+        <p class="demo-note">The 5% contribution is included in the sale calculation, not added as a fee.</p>
+      </div>
+      <button type="button" class="main-btn modal-button" onclick="checkout()">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <div class="modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-title" onclick="if(event.target === this) closeModals()">
+    <div class="modal-content">
+      <button type="button" class="close" onclick="closeModals()" aria-label="Close dialog">×</button>
+      <p class="eyebrow">ALMOST THERE</p>
+      <h2 id="checkout-title">Checkout</h2>
+      <p>Select your demo payment method:</p>
+      <label for="payment">Payment method</label>
+      <select id="payment">
+        <option>GCash</option>
+        <option>Maya</option>
+        <option>Bank Transfer</option>
+      </select>
+      <p id="checkout-total" class="checkout-total"></p>
+      <button type="button" class="main-btn modal-button" onclick="placeOrder()">Place Demo Order</button>
+      <p class="demo-note">No payment will be processed.</p>
+    </div>
+  </div>
+</body>
+</html>
